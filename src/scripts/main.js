@@ -5,6 +5,7 @@
  * Cada módulo es responsable de su propio comportamiento.
  */
 
+import { injectSpeedInsights } from '@vercel/speed-insights';
 import { initHeroCanvas }   from './modules/canvas.js';
 import { initHeader }       from './modules/header.js';
 import { initHeroBackground, initHeroParallax, initHeroQuotes, initReveal } from './modules/hero.js';
@@ -19,6 +20,9 @@ import { initSpotifyPlayer } from './modules/spotify-player.js';
 // ── Año actual en el footer ───────────────────────────────
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// ── Inicializar Vercel Speed Insights ─────────────────────
+injectSpeedInsights();
 
 // ── Inicializar módulos ───────────────────────────────────
 initHeroBackground();
