@@ -1,8 +1,18 @@
 {
   "channel": "@Sinfiltrovaleyjuanpa",
   "channelUrl": "https://www.youtube.com/@Sinfiltrovaleyjuanpa",
-  "lastUpdated": "2026-12-08T17:25:07.270Z",
+  "lastUpdated": "2026-12-09T03:00:26.650Z",
   "canal": [
+    {
+      "id": "YmqicIJGyac",
+      "type": "youtube",
+      "videoId": "YmqicIJGyac",
+      "badge": "EP 12",
+      "title": "Segunda Fiesta Sin Filtro: lo que pasó, lo que se contó y el remate",
+      "rawTitle": "Descualquierados | Episodio 12:Segunda Fiesta Sin Filtro: lo que pasó, lo que se contó y el remate",
+      "thumbnail": "https://i.ytimg.com/vi/YmqicIJGyac/mqdefault.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YmqicIJGyac"
+    },
     {
       "id": "5zMPNFAaKIw",
       "type": "youtube",
@@ -174,6 +184,16 @@
     "thumbnail": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab00001692140b9b4bf540a14a3ca5955a"
   },
   "videos": [
+    {
+      "id": "YmqicIJGyac",
+      "type": "youtube",
+      "videoId": "YmqicIJGyac",
+      "badge": "EP 12",
+      "title": "Segunda Fiesta Sin Filtro: lo que pasó, lo que se contó y el remate",
+      "rawTitle": "Descualquierados | Episodio 12:Segunda Fiesta Sin Filtro: lo que pasó, lo que se contó y el remate",
+      "thumbnail": "https://i.ytimg.com/vi/YmqicIJGyac/mqdefault.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YmqicIJGyac"
+    },
     {
       "id": "5zMPNFAaKIw",
       "type": "youtube",
