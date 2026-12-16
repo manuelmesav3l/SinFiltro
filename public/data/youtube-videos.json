@@ -1,8 +1,18 @@
 {
   "channel": "@Sinfiltrovaleyjuanpa",
   "channelUrl": "https://www.youtube.com/@Sinfiltrovaleyjuanpa",
-  "lastUpdated": "2026-12-15T09:06:31.149Z",
+  "lastUpdated": "2026-12-16T05:22:44.181Z",
   "canal": [
+    {
+      "id": "lfextuxUTto",
+      "type": "youtube",
+      "videoId": "lfextuxUTto",
+      "badge": "EP 13",
+      "title": "¿Amor o enamoramiento? El día que Juanpa se enamoró",
+      "rawTitle": "Descualquierados | Episodio 13:  ¿Amor o enamoramiento? El día que Juanpa se enamoró",
+      "thumbnail": "https://i.ytimg.com/vi/lfextuxUTto/mqdefault.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lfextuxUTto"
+    },
     {
       "id": "YmqicIJGyac",
       "type": "youtube",
@@ -184,6 +194,16 @@
     "thumbnail": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab00001692140b9b4bf540a14a3ca5955a"
   },
   "videos": [
+    {
+      "id": "lfextuxUTto",
+      "type": "youtube",
+      "videoId": "lfextuxUTto",
+      "badge": "EP 13",
+      "title": "¿Amor o enamoramiento? El día que Juanpa se enamoró",
+      "rawTitle": "Descualquierados | Episodio 13:  ¿Amor o enamoramiento? El día que Juanpa se enamoró",
+      "thumbnail": "https://i.ytimg.com/vi/lfextuxUTto/mqdefault.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lfextuxUTto"
+    },
     {
       "id": "YmqicIJGyac",
       "type": "youtube",
