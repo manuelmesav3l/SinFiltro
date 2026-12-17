@@ -58,9 +58,83 @@
 .reg-field label:not(.reg-choice), .reg-label { display: block; color: var(--color-white); font-weight: 500; font-size: 0.92rem; margin-bottom: 0.4rem; }
 .reg-req { color: var(--color-red-glow); }
 .reg-opt { color: var(--color-gray); font-weight: 400; font-size: 0.8rem; }
-.reg-field input:not([type="radio"]) { width: 100%; min-height: 48px; padding: 0.75rem 1rem; font: inherit; font-size: 1rem; color: var(--color-white); background: var(--bg-dark-input); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-sm); }
-.reg-field input:not([type="radio"]):focus-visible { outline: 2px solid var(--color-red-glow); outline-offset: 2px; }
-.reg-field input[aria-invalid="true"] { border-color: var(--color-red-glow); }
+.reg-field input:not([type="radio"]),
+.reg-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-white);
+  background: var(--bg-dark-input);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+}
+.reg-field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cfc4db' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+.reg-field select option {
+  background: var(--bg-dark-card);
+  color: var(--color-white);
+}
+.reg-ciudad-otra { margin-top: 0.6rem; }
+.reg-ciudad-otra[hidden] { display: none; }
+
+.reg-phone-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  background: var(--bg-dark-input);
+  overflow: hidden;
+}
+.reg-phone-wrap:focus-within {
+  outline: 2px solid var(--color-red-glow);
+  outline-offset: 2px;
+}
+.reg-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+.reg-phone-wrap input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.reg-phone-wrap input:focus-visible { outline: none; }
+.reg-phone-wrap:has(input[aria-invalid="true"]) { border-color: var(--color-red-glow); }
+
+.reg-ig-preview {
+  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--color-gray);
+  word-break: break-all;
+}
+.reg-ig-preview[hidden] { display: none; }
+.reg-ig-preview a {
+  color: var(--color-purple-glow);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.reg-ig-preview a:hover,
+.reg-ig-preview a:focus-visible { color: var(--color-white); }
+
+.reg-field input:not([type="radio"]):focus-visible,
+.reg-field select:focus-visible { outline: 2px solid var(--color-red-glow); outline-offset: 2px; }
+.reg-field input[aria-invalid="true"],
+.reg-field select[aria-invalid="true"] { border-color: var(--color-red-glow); }
 .reg-error { color: var(--color-red-glow); font-size: 0.82rem; margin-top: 0.3rem; }
 .reg-error:empty { display: none; }
 .reg-submit-error { margin-top: 0.75rem; text-align: right; }

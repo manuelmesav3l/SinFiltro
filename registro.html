@@ -149,12 +149,43 @@
             </div>
             <div class="reg-field">
               <label for="ciudad">Ciudad de residencia <span class="reg-opt">(opcional)</span></label>
-              <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" />
+              <select id="ciudad" name="ciudad" autocomplete="address-level2">
+                <option value="">Selecciona tu ciudad</option>
+                <option value="Medellín">Medellín</option>
+                <option value="Envigado">Envigado</option>
+                <option value="Sabaneta">Sabaneta</option>
+                <option value="Itagüí">Itagüí</option>
+                <option value="Bello">Bello</option>
+                <option value="Rionegro">Rionegro</option>
+                <option value="Bogotá">Bogotá</option>
+                <option value="Cali">Cali</option>
+                <option value="Barranquilla">Barranquilla</option>
+                <option value="Cartagena">Cartagena</option>
+                <option value="Bucaramanga">Bucaramanga</option>
+                <option value="Pereira">Pereira</option>
+                <option value="Manizales">Manizales</option>
+                <option value="Armenia">Armenia</option>
+                <option value="Santa Marta">Santa Marta</option>
+                <option value="Cúcuta">Cúcuta</option>
+                <option value="Ibagué">Ibagué</option>
+                <option value="Villavicencio">Villavicencio</option>
+                <option value="Montería">Montería</option>
+                <option value="Pasto">Pasto</option>
+                <option value="Neiva">Neiva</option>
+                <option value="Popayán">Popayán</option>
+                <option value="Valledupar">Valledupar</option>
+                <option value="Tunja">Tunja</option>
+                <option value="__otra__">Otra ciudad</option>
+              </select>
+              <input id="ciudadOtra" name="ciudadOtra" type="text" class="reg-ciudad-otra" placeholder="Escribe tu ciudad" autocomplete="address-level2" hidden />
               <p class="reg-error" id="ciudad-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
               <label for="telefono">Teléfono de contacto <span class="reg-req" aria-hidden="true">*</span></label>
-              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" />
+              <div class="reg-phone-wrap">
+                <span class="reg-phone-prefix" id="telefono-prefix" aria-hidden="true">🇨🇴 +57</span>
+                <input id="telefono" name="telefono" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="300 123 4567" aria-describedby="telefono-prefix telefono-error" />
+              </div>
               <p class="reg-error" id="telefono-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
@@ -164,7 +195,10 @@
             </div>
             <div class="reg-field">
               <label for="instagram">Instagram <span class="reg-opt">(opcional)</span></label>
-              <input id="instagram" name="instagram" type="text" placeholder="@usuario" />
+              <input id="instagram" name="instagram" type="text" placeholder="tuusuario o @tuusuario" autocomplete="off" autocapitalize="none" spellcheck="false" />
+              <p class="reg-ig-preview" id="instagram-preview" hidden>
+                Perfil: <a id="instagram-preview-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"></a>
+              </p>
               <p class="reg-error" id="instagram-error" aria-live="polite"></p>
             </div>
 

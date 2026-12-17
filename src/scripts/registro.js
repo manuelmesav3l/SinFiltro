@@ -4,6 +4,32 @@
  */
 const SUBMIT_TIMEOUT_MS = 15000;
 const API_ENDPOINT = '/api/registro';
+const PHONE_COUNTRY_CODE = '+57';
+const INSTAGRAM_HANDLE_RE = /^(?!.*\.\.)(?!\.)[a-zA-Z0-9._]{1,30}(?<!\.)$/;
+
+function normalizeInstagramUrl(raw) {
+  const cleaned = String(raw || '').trim();
+  if (!cleaned) return '';
+
+  let candidate = cleaned;
+  const urlMatch = cleaned.match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|instagr\.am)\/([^/?#]+)/i);
+  if (urlMatch) {
+    candidate = urlMatch[1];
+  } else {
+    candidate = candidate.replace(/^@+/, '');
+  }
+
+  candidate = candidate.trim();
+  if (!INSTAGRAM_HANDLE_RE.test(candidate)) return null;
+  return `https://instagram.com/${candidate}`;
+}
+
+function formatColombiaPhone(raw) {
+  let local = String(raw || '').trim();
+  local = local.replace(/^\+?57[\s-]*/, '').trim();
+  if (!local) return '';
+  return `${PHONE_COUNTRY_CODE} ${local}`;
+}
 
 const form = document.getElementById('regForm');
 
@@ -16,7 +42,12 @@ if (form) {
   const submitBtn = document.getElementById('regSubmit');
   const consentError = document.getElementById('consent-error');
   const submitError = document.getElementById('submit-error');
-  const fields = [...form.querySelectorAll('.reg-field input[id]')];
+  const ciudadSelect = document.getElementById('ciudad');
+  const ciudadOtra = document.getElementById('ciudadOtra');
+  const instagramInput = document.getElementById('instagram');
+  const instagramPreview = document.getElementById('instagram-preview');
+  const instagramPreviewLink = document.getElementById('instagram-preview-link');
+  const fields = [...form.querySelectorAll('.reg-field input[id]:not(#ciudadOtra)')];
   let sending = false;
 
   function setSubmitting(active) {
@@ -24,6 +55,29 @@ if (form) {
     submitBtn.disabled = active;
     submitBtn.textContent = active ? 'Enviando…' : 'Enviar registro';
   }
+
+  function updateInstagramPreview() {
+    if (!instagramInput || !instagramPreview || !instagramPreviewLink) return;
+    const url = normalizeInstagramUrl(instagramInput.value);
+    if (url) {
+      instagramPreviewLink.href = url;
+      instagramPreviewLink.textContent = url;
+      instagramPreview.hidden = false;
+    } else {
+      instagramPreview.hidden = true;
+      instagramPreviewLink.textContent = '';
+    }
+  }
+
+  function updateCiudadOtra() {
+    if (!ciudadSelect || !ciudadOtra) return;
+    const isOther = ciudadSelect.value === '__otra__';
+    ciudadOtra.hidden = !isOther;
+    if (!isOther) ciudadOtra.value = '';
+  }
+
+  ciudadSelect?.addEventListener('change', updateCiudadOtra);
+  instagramInput?.addEventListener('input', updateInstagramPreview);
 
   function showStep(n) {
     steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
@@ -44,12 +98,16 @@ if (form) {
     if (v.valueMissing) return 'Este campo es obligatorio.';
     if (input.id === 'edad' && !v.valid) return 'Debes ser mayor de 18 años.';
     if (v.typeMismatch) return 'Revisa el formato del correo.';
+    if (input.id === 'instagram' && input.value.trim() && normalizeInstagramUrl(input.value) === null) {
+      return 'Ingresa un usuario de Instagram válido (ej. @tuusuario).';
+    }
     return '';
   }
 
   function setFieldError(input, text) {
     input.setAttribute('aria-invalid', String(Boolean(text)));
-    input.setAttribute('aria-describedby', `${input.id}-error`);
+    const describedBy = input.id === 'telefono' ? 'telefono-prefix telefono-error' : `${input.id}-error`;
+    input.setAttribute('aria-describedby', describedBy);
     const errEl = document.getElementById(`${input.id}-error`);
     if (errEl) errEl.textContent = text;
   }
@@ -78,6 +136,8 @@ if (form) {
   document.getElementById('regRestart')?.addEventListener('click', () => {
     form.reset();
     fields.forEach((input) => setFieldError(input, ''));
+    updateCiudadOtra();
+    updateInstagramPreview();
     if (confirmCode) {
       confirmCode.textContent = '';
       confirmCode.hidden = true;
@@ -88,15 +148,22 @@ if (form) {
 
   function collectPayload() {
     const formData = new FormData(form);
+    const selectedCity = String(formData.get('ciudad') || '').trim();
+    const ciudad = selectedCity === '__otra__'
+      ? String(formData.get('ciudadOtra') || '').trim()
+      : selectedCity;
+    const rawInstagram = String(formData.get('instagram') || '').trim();
+    const instagram = normalizeInstagramUrl(rawInstagram) || rawInstagram;
+
     return {
       autorizacion: String(formData.get('autorizacion') || '').trim(),
       nombre: String(formData.get('nombre') || '').trim(),
       sexo: String(formData.get('sexo') || '').trim(),
       edad: Number(formData.get('edad')),
-      ciudad: String(formData.get('ciudad') || '').trim(),
-      telefono: String(formData.get('telefono') || '').trim(),
+      ciudad,
+      telefono: formatColombiaPhone(formData.get('telefono')),
       correo: String(formData.get('correo') || '').trim(),
-      instagram: String(formData.get('instagram') || '').trim(),
+      instagram,
       evento: String(formData.get('evento') || '').trim(),
       website: String(formData.get('website') || '').trim(),
     };
@@ -140,6 +207,8 @@ if (form) {
       if (response.ok && data.ok) {
         form.reset();
         fields.forEach((input) => setFieldError(input, ''));
+        updateCiudadOtra();
+        updateInstagramPreview();
         if (confirmCode && data.id) {
           confirmCode.textContent = `Código de solicitud: ${data.id}`;
           confirmCode.hidden = false;
