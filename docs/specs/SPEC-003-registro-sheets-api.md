@@ -196,3 +196,4 @@
 | Versión | Fecha | Autor | Cambio |
 |---------|-------|-------|--------|
 | 1.0 | 17/12/2026 | Antigravity | Versión inicial en Borrador |
+| 1.1 | 17/12/2026 | Antigravity | Añadido adaptador `apps-script` (`GOOGLE_APPS_SCRIPT_URL` + `GOOGLE_APPS_SCRIPT_SECRET`) para evitar llaves GCP bloqueadas por `iam.disableServiceAccountKeyCreation` |

@@ -9,6 +9,8 @@ import {
 } from '../server/registro/domain/registro.mjs';
 import { createRegistro, formatBogotaTimestamp } from '../server/registro/application/create-registro.mjs';
 import { loadSheetsConfig, ConfigError } from '../server/registro/infrastructure/config.mjs';
+import { createAppsScriptRepository } from '../server/registro/infrastructure/apps-script-repository.mjs';
+import { UpstreamError } from '../server/registro/infrastructure/google-sheets-repository.mjs';
 
 const VALID_INPUT = {
   autorizacion: 'Si',
@@ -135,8 +137,66 @@ test('loadSheetsConfig falla explícito si faltan variables y normaliza saltos d
     ALLOWED_ORIGINS: 'https://universosinfiltro.com, https://www.universosinfiltro.com',
   });
 
+  assert.equal(cfg.mode, 'service-account');
   assert.equal(cfg.sheetId, 'sheet-123');
   assert.equal(cfg.tabName, 'Registros');
   assert.ok(cfg.privateKey.includes('\nABC\n'));
   assert.deepEqual(cfg.allowedOrigins, ['https://universosinfiltro.com', 'https://www.universosinfiltro.com']);
+});
+
+test('loadSheetsConfig soporta modo apps-script y valida URL https://script.google.com/', () => {
+  assert.throws(
+    () => loadSheetsConfig({
+      GOOGLE_APPS_SCRIPT_URL: 'https://evil.example/exec',
+      GOOGLE_APPS_SCRIPT_SECRET: 'sec-123',
+    }),
+    ConfigError,
+  );
+
+  const cfg = loadSheetsConfig({
+    GOOGLE_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycb/exec',
+    GOOGLE_APPS_SCRIPT_SECRET: 'sec-123',
+  });
+  assert.equal(cfg.mode, 'apps-script');
+  assert.equal(cfg.webhookUrl, 'https://script.google.com/macros/s/AKfycb/exec');
+  assert.equal(cfg.webhookSecret, 'sec-123');
+});
+
+test('createAppsScriptRepository envia payload con secreto y valida respuesta ok:true', async () => {
+  const calls = [];
+  const repo = createAppsScriptRepository(
+    {
+      webhookUrl: 'https://script.google.com/macros/s/AKfycb/exec',
+      webhookSecret: 'sec-123',
+      timeoutMs: 5000,
+      tabName: 'Registros',
+    },
+    {
+      async fetchImpl(url, opts) {
+        calls.push({ url, body: JSON.parse(opts.body) });
+        return { ok: true, async json() { return { ok: true }; } };
+      },
+    },
+  );
+
+  await repo.appendRow(['SF-1', '2026-12-17 16:00:00']);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].body.secret, 'sec-123');
+  assert.equal(calls[0].body.tabName, 'Registros');
+  assert.deepEqual(calls[0].body.row, ['SF-1', '2026-12-17 16:00:00']);
+
+  const failingRepo = createAppsScriptRepository(
+    {
+      webhookUrl: 'https://script.google.com/macros/s/AKfycb/exec',
+      webhookSecret: 'bad',
+      timeoutMs: 5000,
+      tabName: 'Registros',
+    },
+    {
+      async fetchImpl() {
+        return { ok: true, async json() { return { ok: false, error: 'Unauthorized' }; } };
+      },
+    },
+  );
+  await assert.rejects(() => failingRepo.appendRow(['SF-1']), UpstreamError);
 });

@@ -15,6 +15,7 @@ function loadModules() {
       import('../server/registro/application/create-registro.mjs'),
       import('../server/registro/infrastructure/config.mjs'),
       import('../server/registro/infrastructure/google-sheets-repository.mjs'),
+      import('../server/registro/infrastructure/apps-script-repository.mjs'),
     ]);
   }
   return cachedModulesPromise;
@@ -95,6 +96,7 @@ module.exports = async function handler(req, res) {
       { createRegistro },
       { loadSheetsConfig, ConfigError },
       { createGoogleSheetsRepository, UpstreamError },
+      { createAppsScriptRepository },
     ] = await loadModules();
 
     let config;
@@ -144,7 +146,9 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const repository = createGoogleSheetsRepository(config);
+    const repository = config.mode === 'apps-script'
+      ? createAppsScriptRepository(config)
+      : createGoogleSheetsRepository(config);
 
     try {
       const result = await createRegistro(payload, { repository });
