@@ -1,0 +1,51 @@
+/* =====================================================
+   REGISTRO — Formulario de ingreso a eventos
+   ===================================================== */
+.reg-main { position: relative; overflow: hidden; padding: calc(var(--header-h) + var(--space-lg)) 1rem var(--space-lg); }
+.reg-halo { width: 420px; height: 420px; }
+.reg-halo--a { top: 4%; left: -160px; }
+.reg-halo--b { top: 45%; right: -180px; }
+.reg-wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+.reg-intro { text-align: center; margin-bottom: var(--space-md); }
+.reg-intro h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin-bottom: var(--space-sm); }
+.reg-intro h1 em { display: block; font-size: 0.5em; color: var(--color-purple-glow); }
+.reg-intro p { margin-bottom: 0.75rem; }
+.reg-note { padding: 1rem 1.25rem; border: var(--border-card); border-radius: var(--radius-md); font-size: 0.9rem; text-align: left; }
+
+.reg-card { background: var(--gradient-card); border: var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: clamp(1.25rem, 5vw, 2.5rem); }
+.reg-card[hidden], .reg-step[hidden] { display: none; }
+.reg-progress { color: var(--color-red-glow); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.reg-step { border: 0; min-width: 0; }
+.reg-step legend { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--color-white); margin-bottom: var(--space-sm); }
+.reg-step legend:focus, .reg-result h2:focus { outline: none; }
+.reg-consent { font-size: 0.92rem; margin-bottom: var(--space-sm); }
+.reg-consent p + p { margin-top: 0.75rem; }
+.reg-consent strong { color: var(--color-white); }
+
+.reg-field { margin-bottom: 1.1rem; }
+.reg-field label:not(.reg-choice), .reg-label { display: block; color: var(--color-white); font-weight: 500; font-size: 0.92rem; margin-bottom: 0.4rem; }
+.reg-req { color: var(--color-red-glow); }
+.reg-opt { color: var(--color-gray); font-weight: 400; font-size: 0.8rem; }
+.reg-field input:not([type="radio"]) { width: 100%; min-height: 48px; padding: 0.75rem 1rem; font: inherit; font-size: 1rem; color: var(--color-white); background: var(--bg-dark-input); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-sm); }
+.reg-field input:not([type="radio"]):focus-visible { outline: 2px solid var(--color-red-glow); outline-offset: 2px; }
+.reg-field input[aria-invalid="true"] { border-color: var(--color-red-glow); }
+.reg-error { color: var(--color-red-glow); font-size: 0.82rem; margin-top: 0.3rem; }
+.reg-error:empty { display: none; }
+.reg-submit-error { margin-top: 0.75rem; text-align: right; }
+
+.reg-choices { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.reg-choice { display: flex; flex: 1 1 160px; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-sm); background: var(--bg-dark-input); color: var(--color-white); cursor: pointer; }
+.reg-choice:has(input:checked) { border-color: var(--color-red-glow); background: var(--bg-dark-card-hover); }
+.reg-choice input { accent-color: var(--color-magenta); width: 18px; height: 18px; }
+
+.reg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: var(--space-md); }
+.reg-actions .btn:disabled { opacity: 0.6; cursor: wait; }
+
+.reg-result { text-align: center; }
+.reg-result h2 { font-size: 1.7rem; margin-bottom: var(--space-sm); }
+.reg-result p { margin-bottom: var(--space-sm); }
+
+@media (max-width: 479px) {
+  .reg-actions .btn { width: 100%; }
+}
