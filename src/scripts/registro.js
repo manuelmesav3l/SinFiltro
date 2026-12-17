@@ -116,7 +116,9 @@ if (form) {
   const progress = document.getElementById('regProgress');
   const done = document.getElementById('regDone');
   const declined = document.getElementById('regDeclined');
+  const codeBox = document.getElementById('regCodeBox');
   const confirmCode = document.getElementById('regConfirmCode');
+  const copyCodeBtn = document.getElementById('regCopyCode');
   const submitBtn = document.getElementById('regSubmit');
   const consentError = document.getElementById('consent-error');
   const submitError = document.getElementById('submit-error');
@@ -579,16 +581,26 @@ if (form) {
 
   document.getElementById('regNext')?.addEventListener('click', goNext);
   document.getElementById('regBack')?.addEventListener('click', () => showStep(1));
+  copyCodeBtn?.addEventListener('click', async () => {
+    const code = confirmCode?.textContent?.trim();
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      copyCodeBtn.textContent = '¡Código copiado! ✓';
+      setTimeout(() => { copyCodeBtn.textContent = 'Copiar código'; }, 2500);
+    } catch {
+      copyCodeBtn.textContent = 'Toma un pantallazo del código';
+    }
+  });
   document.getElementById('regRestart')?.addEventListener('click', () => {
     form.reset();
     fields.forEach((input) => setFieldError(input, ''));
     resetCiudad();
     resetCountry();
     updateInstagramPreview();
-    if (confirmCode) {
-      confirmCode.textContent = '';
-      confirmCode.hidden = true;
-    }
+    if (confirmCode) confirmCode.textContent = '';
+    if (codeBox) codeBox.hidden = true;
+    if (copyCodeBtn) copyCodeBtn.textContent = 'Copiar código';
     showPanel(form);
     showStep(1);
   });
@@ -659,8 +671,9 @@ if (form) {
         resetCountry();
         updateInstagramPreview();
         if (confirmCode && data.id) {
-          confirmCode.textContent = `Código de solicitud: ${data.id}`;
-          confirmCode.hidden = false;
+          confirmCode.textContent = data.id;
+          if (codeBox) codeBox.hidden = false;
+          if (copyCodeBtn) copyCodeBtn.textContent = 'Copiar código';
         }
         showPanel(done);
         return;
