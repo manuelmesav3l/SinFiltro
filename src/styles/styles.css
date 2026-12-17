@@ -33,6 +33,7 @@
 @import './components/dark-mode.css';
 @import './components/encuentros.css'; /* después del modo oscuro: rediseño del selector de encuentros */
 @import './components/fiesta-modal.css';
+@import './components/registro.css';
 @import './components/contenido-mobile.css'; /* rediseño móvil de "Vive la experiencia" */
 @import './components/mobile-platform.css'; /* siempre el último: ajustes de Android e iOS */
 
