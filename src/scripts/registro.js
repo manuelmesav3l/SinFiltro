@@ -42,13 +42,22 @@ if (form) {
   const submitBtn = document.getElementById('regSubmit');
   const consentError = document.getElementById('consent-error');
   const submitError = document.getElementById('submit-error');
-  const ciudadSelect = document.getElementById('ciudad');
+  const ciudadInput = document.getElementById('ciudad');
+  const ciudadSelectWrap = document.getElementById('ciudadSelect');
+  const ciudadTrigger = document.getElementById('ciudadTrigger');
+  const ciudadValueEl = document.getElementById('ciudadValue');
+  const ciudadPanel = document.getElementById('ciudadPanel');
+  const ciudadSearch = document.getElementById('ciudadSearch');
+  const ciudadListbox = document.getElementById('ciudadListbox');
+  const ciudadEmpty = document.getElementById('ciudadEmpty');
+  const ciudadOptions = ciudadListbox ? [...ciudadListbox.querySelectorAll('.reg-select__option')] : [];
   const ciudadOtra = document.getElementById('ciudadOtra');
   const instagramInput = document.getElementById('instagram');
   const instagramPreview = document.getElementById('instagram-preview');
   const instagramPreviewLink = document.getElementById('instagram-preview-link');
-  const fields = [...form.querySelectorAll('.reg-field input[id]:not(#ciudadOtra)')];
+  const fields = [...form.querySelectorAll('.reg-field input[id]:not(#ciudad):not(#ciudadOtra):not(#ciudadSearch)')];
   let sending = false;
+  let activeOptionIndex = -1;
 
   function setSubmitting(active) {
     sending = active;
@@ -69,14 +78,143 @@ if (form) {
     }
   }
 
+  function normalizeText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function getVisibleOptions() {
+    return ciudadOptions.filter((opt) => !opt.hidden);
+  }
+
+  function setActiveOption(idx) {
+    const visible = getVisibleOptions();
+    ciudadOptions.forEach((opt) => opt.classList.remove('is-active'));
+    if (!visible.length) {
+      activeOptionIndex = -1;
+      return;
+    }
+    activeOptionIndex = Math.max(0, Math.min(idx, visible.length - 1));
+    const current = visible[activeOptionIndex];
+    current.classList.add('is-active');
+    current.scrollIntoView({ block: 'nearest' });
+  }
+
+  function closeCiudadMenu({ returnFocus = false } = {}) {
+    if (!ciudadSelectWrap || !ciudadPanel || !ciudadTrigger) return;
+    ciudadSelectWrap.classList.remove('is-open');
+    ciudadPanel.hidden = true;
+    ciudadTrigger.setAttribute('aria-expanded', 'false');
+    if (returnFocus) ciudadTrigger.focus();
+  }
+
+  function openCiudadMenu() {
+    if (!ciudadSelectWrap || !ciudadPanel || !ciudadTrigger) return;
+    ciudadSelectWrap.classList.add('is-open');
+    ciudadPanel.hidden = false;
+    ciudadTrigger.setAttribute('aria-expanded', 'true');
+    if (ciudadSearch) {
+      ciudadSearch.value = '';
+      filterCiudadOptions('');
+      ciudadSearch.focus();
+    }
+    const selectedIdx = getVisibleOptions().findIndex((opt) => opt.getAttribute('aria-selected') === 'true');
+    setActiveOption(selectedIdx >= 0 ? selectedIdx : 0);
+  }
+
+  function selectCiudad(value, label) {
+    if (!ciudadInput || !ciudadValueEl) return;
+    ciudadInput.value = value;
+    ciudadValueEl.textContent = label || 'Selecciona tu ciudad';
+    ciudadValueEl.classList.toggle('is-placeholder', !value);
+    ciudadOptions.forEach((opt) => {
+      opt.setAttribute('aria-selected', String(opt.dataset.value === value));
+    });
+    updateCiudadOtra();
+    closeCiudadMenu({ returnFocus: true });
+    if (value === '__otra__') ciudadOtra?.focus();
+  }
+
+  function resetCiudad() {
+    if (!ciudadInput || !ciudadValueEl) return;
+    ciudadInput.value = '';
+    ciudadValueEl.textContent = 'Selecciona tu ciudad';
+    ciudadValueEl.classList.add('is-placeholder');
+    ciudadOptions.forEach((opt) => opt.setAttribute('aria-selected', 'false'));
+    closeCiudadMenu();
+    updateCiudadOtra();
+  }
+
+  function filterCiudadOptions(query) {
+    const q = normalizeText(query.trim());
+    let matches = 0;
+    ciudadOptions.forEach((opt) => {
+      const isOther = opt.dataset.value === '__otra__';
+      const label = normalizeText(opt.textContent);
+      const visible = !q || isOther || label.includes(q);
+      opt.hidden = !visible;
+      if (visible && !isOther) matches += 1;
+    });
+    if (ciudadEmpty) ciudadEmpty.hidden = matches > 0 || !q;
+    setActiveOption(0);
+  }
+
   function updateCiudadOtra() {
-    if (!ciudadSelect || !ciudadOtra) return;
-    const isOther = ciudadSelect.value === '__otra__';
+    if (!ciudadInput || !ciudadOtra) return;
+    const isOther = ciudadInput.value === '__otra__';
     ciudadOtra.hidden = !isOther;
     if (!isOther) ciudadOtra.value = '';
   }
 
-  ciudadSelect?.addEventListener('change', updateCiudadOtra);
+  ciudadTrigger?.addEventListener('click', () => {
+    if (ciudadPanel?.hidden) openCiudadMenu();
+    else closeCiudadMenu();
+  });
+
+  ciudadTrigger?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCiudadMenu();
+    }
+  });
+
+  ciudadSearch?.addEventListener('input', (e) => filterCiudadOptions(e.target.value));
+
+  ciudadSearch?.addEventListener('keydown', (e) => {
+    const visible = getVisibleOptions();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveOption(activeOptionIndex + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveOption(activeOptionIndex - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveOption(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveOption(visible.length - 1);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = visible[activeOptionIndex];
+      if (target) selectCiudad(target.dataset.value, target.firstElementChild?.textContent || target.textContent);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeCiudadMenu({ returnFocus: true });
+    }
+  });
+
+  ciudadOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      selectCiudad(opt.dataset.value, opt.firstElementChild?.textContent || opt.textContent);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (ciudadPanel && !ciudadPanel.hidden && ciudadSelectWrap && !ciudadSelectWrap.contains(e.target)) {
+      closeCiudadMenu();
+    }
+  });
+
   instagramInput?.addEventListener('input', updateInstagramPreview);
 
   function showStep(n) {
@@ -136,7 +274,7 @@ if (form) {
   document.getElementById('regRestart')?.addEventListener('click', () => {
     form.reset();
     fields.forEach((input) => setFieldError(input, ''));
-    updateCiudadOtra();
+    resetCiudad();
     updateInstagramPreview();
     if (confirmCode) {
       confirmCode.textContent = '';

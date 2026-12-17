@@ -148,35 +148,64 @@
               <p class="reg-error" id="edad-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
-              <label for="ciudad">Ciudad de residencia <span class="reg-opt">(opcional)</span></label>
-              <select id="ciudad" name="ciudad" autocomplete="address-level2">
-                <option value="">Selecciona tu ciudad</option>
-                <option value="Medellín">Medellín</option>
-                <option value="Envigado">Envigado</option>
-                <option value="Sabaneta">Sabaneta</option>
-                <option value="Itagüí">Itagüí</option>
-                <option value="Bello">Bello</option>
-                <option value="Rionegro">Rionegro</option>
-                <option value="Bogotá">Bogotá</option>
-                <option value="Cali">Cali</option>
-                <option value="Barranquilla">Barranquilla</option>
-                <option value="Cartagena">Cartagena</option>
-                <option value="Bucaramanga">Bucaramanga</option>
-                <option value="Pereira">Pereira</option>
-                <option value="Manizales">Manizales</option>
-                <option value="Armenia">Armenia</option>
-                <option value="Santa Marta">Santa Marta</option>
-                <option value="Cúcuta">Cúcuta</option>
-                <option value="Ibagué">Ibagué</option>
-                <option value="Villavicencio">Villavicencio</option>
-                <option value="Montería">Montería</option>
-                <option value="Pasto">Pasto</option>
-                <option value="Neiva">Neiva</option>
-                <option value="Popayán">Popayán</option>
-                <option value="Valledupar">Valledupar</option>
-                <option value="Tunja">Tunja</option>
-                <option value="__otra__">Otra ciudad</option>
-              </select>
+              <span class="reg-label" id="ciudad-label">Ciudad de residencia <span class="reg-opt">(opcional)</span></span>
+              <input id="ciudad" name="ciudad" type="hidden" value="" />
+              <div class="reg-select" id="ciudadSelect">
+                <button
+                  type="button"
+                  class="reg-select__trigger"
+                  id="ciudadTrigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="ciudadListbox"
+                  aria-labelledby="ciudad-label ciudadValue"
+                >
+                  <span class="reg-select__value is-placeholder" id="ciudadValue">Selecciona tu ciudad</span>
+                  <svg class="reg-select__chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="reg-select__panel" id="ciudadPanel" hidden>
+                  <div class="reg-select__search-wrap">
+                    <input
+                      type="search"
+                      class="reg-select__search"
+                      id="ciudadSearch"
+                      placeholder="Buscar ciudad…"
+                      aria-label="Buscar ciudad"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <ul class="reg-select__list" id="ciudadListbox" role="listbox" aria-labelledby="ciudad-label" tabindex="-1">
+                    <li class="reg-select__option" role="option" data-value="Medellín" aria-selected="false"><span>Medellín</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Envigado" aria-selected="false"><span>Envigado</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Sabaneta" aria-selected="false"><span>Sabaneta</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Itagüí" aria-selected="false"><span>Itagüí</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Bello" aria-selected="false"><span>Bello</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Rionegro" aria-selected="false"><span>Rionegro</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Bogotá" aria-selected="false"><span>Bogotá</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Cali" aria-selected="false"><span>Cali</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Barranquilla" aria-selected="false"><span>Barranquilla</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Cartagena" aria-selected="false"><span>Cartagena</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Bucaramanga" aria-selected="false"><span>Bucaramanga</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Pereira" aria-selected="false"><span>Pereira</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Manizales" aria-selected="false"><span>Manizales</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Armenia" aria-selected="false"><span>Armenia</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Santa Marta" aria-selected="false"><span>Santa Marta</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Cúcuta" aria-selected="false"><span>Cúcuta</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Ibagué" aria-selected="false"><span>Ibagué</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Villavicencio" aria-selected="false"><span>Villavicencio</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Montería" aria-selected="false"><span>Montería</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Pasto" aria-selected="false"><span>Pasto</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Neiva" aria-selected="false"><span>Neiva</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Popayán" aria-selected="false"><span>Popayán</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Valledupar" aria-selected="false"><span>Valledupar</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option" role="option" data-value="Tunja" aria-selected="false"><span>Tunja</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                    <li class="reg-select__option reg-select__option--other" role="option" data-value="__otra__" aria-selected="false"><span>Otra ciudad</span><span class="reg-select__check" aria-hidden="true">✓</span></li>
+                  </ul>
+                  <p class="reg-select__empty" id="ciudadEmpty" hidden>No encontramos esa ciudad. Elige «Otra ciudad».</p>
+                </div>
+              </div>
               <input id="ciudadOtra" name="ciudadOtra" type="text" class="reg-ciudad-otra" placeholder="Escribe tu ciudad" autocomplete="address-level2" hidden />
               <p class="reg-error" id="ciudad-error" aria-live="polite"></p>
             </div>
