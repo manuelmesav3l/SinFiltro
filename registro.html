@@ -101,10 +101,12 @@
         <p class="reg-note"><strong>Nota:</strong> Este registro no garantiza tu ingreso. Dado el aforo limitado, revisaremos cada solicitud y te contaremos pronto, con base en los datos que nos dejes aquí.</p>
       </header>
 
-      <form class="reg-card" id="regForm" method="post" target="regTarget" novalidate
-        action="https://docs.google.com/forms/d/e/1FAIpQLSf7phB9RIleqxp9R6BzjWIAmgA0GCNSUWhmcGU5J8bbCD__bA/formResponse">
-        <input type="hidden" name="fvv" value="1" />
-        <input type="hidden" name="pageHistory" value="0,1" />
+      <form class="reg-card" id="regForm" method="post" action="/api/registro" novalidate>
+        <input type="hidden" name="evento" value="Segunda fiesta Sin Filtro · 27 nov 2026" />
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">No llenar este campo</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <noscript><p class="reg-error">Activa JavaScript para enviar el registro.</p></noscript>
 
         <p class="reg-progress" id="regProgress">Paso 1 de 2</p>
@@ -116,8 +118,8 @@
             <p>Esta autorización se otorga en cumplimiento de la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas concordantes sobre protección de datos personales en Colombia.</p>
           </div>
           <div class="reg-choices">
-            <label class="reg-choice"><input type="radio" name="entry.1570476943" value="Si" required /><span>Sí, autorizo</span></label>
-            <label class="reg-choice"><input type="radio" name="entry.1570476943" value="No" /><span>No autorizo</span></label>
+            <label class="reg-choice"><input type="radio" name="autorizacion" value="Si" required /><span>Sí, autorizo</span></label>
+            <label class="reg-choice"><input type="radio" name="autorizacion" value="No" /><span>No autorizo</span></label>
           </div>
           <p class="reg-error" id="consent-error" aria-live="polite"></p>
           <div class="reg-actions">
@@ -129,40 +131,40 @@
           <legend tabindex="-1">Registro: Eventos Vale y JuanPa</legend>
             <div class="reg-field">
               <label for="nombre">Nombre completo <span class="reg-req" aria-hidden="true">*</span></label>
-              <input id="nombre" name="entry.1459993549" type="text" required autocomplete="name" />
+              <input id="nombre" name="nombre" type="text" required autocomplete="name" />
               <p class="reg-error" id="nombre-error" aria-live="polite"></p>
             </div>
 
           <div class="reg-field">
             <span class="reg-label" id="sexo-label">Sexo biológico <span class="reg-opt">(opcional)</span></span>
             <div class="reg-choices" role="radiogroup" aria-labelledby="sexo-label">
-              <label class="reg-choice"><input type="radio" name="entry.738221418" value="Mujer" /><span>Mujer</span></label>
-              <label class="reg-choice"><input type="radio" name="entry.738221418" value="Hombre" /><span>Hombre</span></label>
+              <label class="reg-choice"><input type="radio" name="sexo" value="Mujer" /><span>Mujer</span></label>
+              <label class="reg-choice"><input type="radio" name="sexo" value="Hombre" /><span>Hombre</span></label>
             </div>
           </div>
             <div class="reg-field">
               <label for="edad">Edad <span class="reg-req" aria-hidden="true">*</span></label>
-              <input id="edad" name="entry.452178345" type="number" required min="18" max="99" inputmode="numeric" />
+              <input id="edad" name="edad" type="number" required min="18" max="99" inputmode="numeric" />
               <p class="reg-error" id="edad-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
               <label for="ciudad">Ciudad de residencia <span class="reg-opt">(opcional)</span></label>
-              <input id="ciudad" name="entry.1462613517" type="text" autocomplete="address-level2" />
+              <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" />
               <p class="reg-error" id="ciudad-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
               <label for="telefono">Teléfono de contacto <span class="reg-req" aria-hidden="true">*</span></label>
-              <input id="telefono" name="entry.241608622" type="tel" required autocomplete="tel" />
+              <input id="telefono" name="telefono" type="tel" required autocomplete="tel" />
               <p class="reg-error" id="telefono-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
               <label for="correo">Correo <span class="reg-req" aria-hidden="true">*</span></label>
-              <input id="correo" name="entry.1478712506" type="email" required autocomplete="email" />
+              <input id="correo" name="correo" type="email" required autocomplete="email" />
               <p class="reg-error" id="correo-error" aria-live="polite"></p>
             </div>
             <div class="reg-field">
               <label for="instagram">Instagram <span class="reg-opt">(opcional)</span></label>
-              <input id="instagram" name="entry.1133185962" type="text" placeholder="@usuario" />
+              <input id="instagram" name="instagram" type="text" placeholder="@usuario" />
               <p class="reg-error" id="instagram-error" aria-live="polite"></p>
             </div>
 
@@ -178,6 +180,7 @@
       <section class="reg-card reg-result" id="regDone" hidden>
         <h2 tabindex="-1">Gracias por registrarte en Sin Filtro 💜</h2>
         <p>Tu solicitud fue recibida. Dado el aforo limitado, revisaremos cada registro y te contaremos pronto si tienes cupo confirmado para el 27 de noviembre 2026.</p>
+        <p id="regConfirmCode" hidden></p>
         <p>El universo del amor consciente te espera.</p>
         <a class="btn btn-primary" href="/home.html">Volver al inicio</a>
       </section>
@@ -187,8 +190,6 @@
         <p>Sin tu autorización no podemos recibir el registro. Si cambias de opinión, puedes volver a empezar.</p>
         <button type="button" class="btn btn-outline" id="regRestart">Volver al formulario</button>
       </section>
-
-      <iframe name="regTarget" id="regTarget" title="Envío del registro" hidden></iframe>
     </div>
   </main>
 
