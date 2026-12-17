@@ -13,6 +13,7 @@ export default defineConfig({
         home: resolve(__dirname, 'home.html'),
         nosotros: resolve(__dirname, 'nosotros.html'),
         acuerdos: resolve(__dirname, 'acuerdos.html'),
+        registro: resolve(__dirname, 'registro.html'),
       }
     }
   },
