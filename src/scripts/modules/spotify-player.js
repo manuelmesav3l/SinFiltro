@@ -1,13 +1,11 @@
 /**
- * spotify-player.js — Playlist de Spotify en el header con reproducción automática
+ * spotify-player.js — Playlist de Spotify en el header (sin reproducción automática)
  *
  * Características:
  *  - Botón accesible en el header con ecualizador animado reactivo.
  *  - Tarjeta desplegable bajo el header con estética glassmorphism.
  *  - Integración con Spotify iFrame API v1 para control programático de reproducción.
- *  - Estrategia robusta de Autoplay respetando las directivas del navegador:
- *    Intenta reproducir inmediatamente; si la política del navegador exige interacción,
- *    se activa en el primer gesto del usuario (clic en página, botón de edad, o FAB).
+ *  - Sin autoplay: la música solo suena cuando el usuario pulsa play.
  *  - Fallback a iframe nativo sin interrupción si falla la API externa.
  */
 
@@ -24,12 +22,9 @@ export function initSpotifyPlayer() {
   const playToggleBtn = document.getElementById('spotifyPlayToggle');
   const statusText = document.getElementById('spotifyStatusText');
   const embedContainer = document.getElementById('spotifyEmbedContainer');
-  const ageGateYesBtn = document.getElementById('btnAgeGateYes');
 
   let embedController = null;
   let isPlaying = false;
-  let hasUserInteracted = false;
-  let userPaused = false; // el usuario pausó a propósito: abrir la tarjeta no debe reanudar
 
   // ── 1. Manejo del estado visual ─────────────────────────────
   function setPlayingState(playing) {
@@ -92,8 +87,6 @@ export function initSpotifyPlayer() {
         navToggle?.setAttribute('aria-label', 'Abrir menú');
       }
       openCard();
-      // Si aún no está reproduciendo (y no fue una pausa del usuario), iniciar al abrir
-      if (!isPlaying && !userPaused) attemptPlay();
     }
   }
 
@@ -122,32 +115,10 @@ export function initSpotifyPlayer() {
 
   function togglePlay() {
     if (isPlaying) {
-      userPaused = true;
       attemptPause();
     } else {
-      userPaused = false;
       attemptPlay();
     }
-  }
-
-  // ── 3. Disparador de interacción previa del usuario (Autoplay Policy) ─
-  function onFirstUserGesture() {
-    if (hasUserInteracted) return;
-    hasUserInteracted = true;
-    cleanupGestureListeners();
-    attemptPlay();
-  }
-
-  function setupGestureListeners() {
-    window.addEventListener('click', onFirstUserGesture, { once: true, passive: true });
-    window.addEventListener('touchstart', onFirstUserGesture, { once: true, passive: true });
-    window.addEventListener('keydown', onFirstUserGesture, { once: true, passive: true });
-  }
-
-  function cleanupGestureListeners() {
-    window.removeEventListener('click', onFirstUserGesture);
-    window.removeEventListener('touchstart', onFirstUserGesture);
-    window.removeEventListener('keydown', onFirstUserGesture);
   }
 
   // ── 4. Carga e inicialización de Spotify iFrame API ──────────
@@ -178,13 +149,6 @@ export function initSpotifyPlayer() {
           }
         });
 
-        controller.addListener('ready', () => {
-          // Intentar autoplay de inmediato
-          attemptPlay();
-        });
-
-        // Intentar reproducción directa
-        attemptPlay();
       });
     };
 
@@ -207,8 +171,6 @@ export function initSpotifyPlayer() {
     if (document.getElementById('navLinks')?.classList.contains('open')) {
       document.getElementById('navToggle')?.click(); // pasa por header.js: estado, etiqueta y aria coherentes
     }
-    hasUserInteracted = true;
-    cleanupGestureListeners();
     toggleCard();
   });
 
@@ -219,8 +181,6 @@ export function initSpotifyPlayer() {
 
   playToggleBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    hasUserInteracted = true;
-    cleanupGestureListeners();
     togglePlay();
   });
 
@@ -243,19 +203,6 @@ export function initSpotifyPlayer() {
     }
   });
 
-  // Conexión con el modal de Age Gate si el usuario hace clic en "Sí tengo más de 18 años"
-  if (ageGateYesBtn) {
-    ageGateYesBtn.addEventListener('click', () => {
-      hasUserInteracted = true;
-      cleanupGestureListeners();
-      // Pequeño timeout para permitir cierre del modal antes del autoplay
-      setTimeout(() => {
-        attemptPlay();
-      }, 300);
-    });
-  }
-
   // ── Iniciar flujo ────────────────────────────────────────────
-  setupGestureListeners();
   setupSpotifyIframeApi();
 }
