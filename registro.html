@@ -277,7 +277,12 @@
       <section class="reg-card reg-result" id="regDone" hidden>
         <h2 tabindex="-1">Gracias por registrarte en Sin Filtro 💜</h2>
         <p>Tu solicitud fue recibida. Dado el aforo limitado, revisaremos cada registro y te contaremos pronto si tienes cupo confirmado para el 27 de noviembre 2026.</p>
-        <p id="regConfirmCode" hidden></p>
+        <div class="reg-code-box" id="regCodeBox" hidden>
+          <span class="reg-code-box__label">Tu código de solicitud</span>
+          <strong class="reg-code-box__value" id="regConfirmCode"></strong>
+          <p class="reg-code-box__note">Guarda este código o toma un pantallazo: <strong>te lo solicitaremos al ingreso de la fiesta.</strong></p>
+          <button type="button" class="reg-code-box__copy" id="regCopyCode">Copiar código</button>
+        </div>
         <p>El universo del amor consciente te espera.</p>
         <a class="btn btn-primary" href="/home.html">Volver al inicio</a>
       </section>
