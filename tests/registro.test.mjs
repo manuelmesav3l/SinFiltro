@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   validateRegistroInput,
+  normalizeInstagramProfile,
   sanitizeCell,
   toSheetRow,
   RegistroValidationError,
@@ -62,6 +63,15 @@ test('sanitizeCell previene Excel/Sheets Formula Injection', () => {
   assert.equal(sanitizeCell(''), '');
 });
 
+test('normalizeInstagramProfile convierte handle, @handle y URL al enlace directo', () => {
+  assert.equal(normalizeInstagramProfile('manuelmesav'), 'https://instagram.com/manuelmesav');
+  assert.equal(normalizeInstagramProfile('@manuelmesav'), 'https://instagram.com/manuelmesav');
+  assert.equal(normalizeInstagramProfile('https://www.instagram.com/manuelmesav/?hl=es'), 'https://instagram.com/manuelmesav');
+  assert.equal(normalizeInstagramProfile(''), '');
+  assert.equal(normalizeInstagramProfile('usuario con espacios'), null);
+  assert.equal(normalizeInstagramProfile('doble..punto'), null);
+});
+
 test('toSheetRow produce exactamente 14 columnas en el orden A..N del Sheet', () => {
   const validated = validateRegistroInput(VALID_INPUT);
   const row = toSheetRow({
@@ -81,7 +91,7 @@ test('toSheetRow produce exactamente 14 columnas en el orden A..N del Sheet', ()
     'Medellín',
     `'+57 300 123 4567`,
     'ana@ejemplo.com',
-    `'@anaperez`,
+    'https://instagram.com/anaperez',
     'Pendiente',
     'No',
     '',

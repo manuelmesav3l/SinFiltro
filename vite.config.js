@@ -22,5 +22,21 @@ export default defineConfig({
     host: true,
     allowedHosts: 'all',
     open: true,
+    proxy: {
+      '/api': {
+        target: 'https://www.universosinfiltro.com',
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      '/api': {
+        target: 'https://www.universosinfiltro.com',
+        changeOrigin: true,
+        secure: true,
+      },
+    },
   },
 });

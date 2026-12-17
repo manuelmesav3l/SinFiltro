@@ -10,6 +10,7 @@ export const DEFAULT_PAGO_CONFIRMADO = 'No';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[0-9+\-()\s]{7,25}$/;
+const INSTAGRAM_HANDLE_RE = /^(?!.*\.\.)(?!\.)[a-zA-Z0-9._]{1,30}(?<!\.)$/;
 const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
 
 export class RegistroValidationError extends Error {
@@ -41,6 +42,32 @@ function cleanString(value) {
 export function sanitizeCell(value) {
   if (!value) return '';
   return FORMULA_PREFIX_RE.test(value) ? `'${value}` : value;
+}
+
+/**
+ * Normaliza un handle o URL de Instagram al enlace directo https://instagram.com/<usuario>.
+ * Retorna '' si viene vacío, o null si el formato no es válido.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function normalizeInstagramProfile(raw) {
+  const cleaned = cleanString(raw);
+  if (!cleaned) return '';
+
+  let candidate = cleaned;
+  const urlMatch = cleaned.match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|instagr\.am)\/([^/?#]+)/i);
+  if (urlMatch) {
+    candidate = urlMatch[1];
+  } else {
+    candidate = candidate.replace(/^@+/, '');
+  }
+
+  candidate = candidate.trim();
+  if (!INSTAGRAM_HANDLE_RE.test(candidate)) {
+    return null;
+  }
+
+  return `https://instagram.com/${candidate}`;
 }
 
 /**
@@ -95,10 +122,11 @@ export function validateRegistroInput(raw) {
     fields.correo = 'Revisa el formato del correo.';
   }
 
-  const instagram = cleanString(raw.instagram);
-  if (instagram.length > 60) {
-    fields.instagram = 'El usuario de Instagram no puede superar 60 caracteres.';
+  const instagramNormalized = normalizeInstagramProfile(raw.instagram);
+  if (instagramNormalized === null) {
+    fields.instagram = 'Ingresa un usuario de Instagram válido (ej. @tuusuario).';
   }
+  const instagram = instagramNormalized || '';
 
   const evento = cleanString(raw.evento) || DEFAULT_EVENTO;
   if (evento.length > 120) {
