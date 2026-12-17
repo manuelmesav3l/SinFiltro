@@ -208,35 +208,88 @@
 .reg-ciudad-otra[hidden] { display: none; }
 
 .reg-phone-wrap {
+  position: relative;
   display: flex;
   align-items: stretch;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-sm);
   background: var(--bg-dark-input);
-  overflow: hidden;
 }
 .reg-phone-wrap:focus-within {
   outline: 2px solid var(--color-red-glow);
   outline-offset: 2px;
+  border-color: var(--color-red-glow);
 }
-.reg-phone-prefix {
+.reg-select--country {
+  position: static;
+  flex-shrink: 0;
+  display: flex;
+}
+.reg-phone-trigger {
   display: inline-flex;
   align-items: center;
-  padding: 0 0.9rem;
-  color: var(--color-white);
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: 0.94rem;
   font-weight: 600;
-  font-size: 0.95rem;
+  color: var(--color-white);
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.05);
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
-}
-.reg-phone-wrap input {
   border: 0;
-  border-radius: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base);
+}
+.reg-phone-trigger:hover,
+.reg-select--country.is-open .reg-phone-trigger {
+  background: rgba(230, 38, 70, 0.16);
+}
+.reg-phone-trigger:focus-visible { outline: none; }
+.reg-select__panel--country {
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+}
+.reg-select__option-meta {
+  margin-left: auto;
+  color: var(--color-purple-glow);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+.reg-field .reg-phone-wrap > input {
+  border: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: transparent;
 }
-.reg-phone-wrap input:focus-visible { outline: none; }
-.reg-phone-wrap:has(input[aria-invalid="true"]) { border-color: var(--color-red-glow); }
+.reg-field .reg-phone-wrap > input:focus-visible { outline: none; }
+.reg-phone-wrap:has(> input[aria-invalid="true"]) { border-color: var(--color-red-glow); }
+
+.reg-country-other {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+.reg-country-other[hidden] { display: none; }
+.reg-field .reg-country-other input {
+  width: 140px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+}
+.reg-country-detected {
+  font-size: 0.86rem;
+  color: var(--color-purple-glow);
+  font-weight: 500;
+}
+@media (max-width: 479px) {
+  .reg-country-other { flex-direction: column; align-items: stretch; }
+  .reg-field .reg-country-other input { width: 100%; }
+}
 
 .reg-ig-preview {
   margin-top: 0.4rem;

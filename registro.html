@@ -211,9 +211,43 @@
             </div>
             <div class="reg-field">
               <label for="telefono">Teléfono de contacto <span class="reg-req" aria-hidden="true">*</span></label>
-              <div class="reg-phone-wrap">
-                <span class="reg-phone-prefix" id="telefono-prefix" aria-hidden="true">🇨🇴 +57</span>
-                <input id="telefono" name="telefono" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="300 123 4567" aria-describedby="telefono-prefix telefono-error" />
+              <input id="telefonoCodigo" name="telefonoCodigo" type="hidden" value="+57" />
+              <div class="reg-phone-wrap" id="phoneWrap">
+                <div class="reg-select reg-select--country" id="countrySelect">
+                  <button
+                    type="button"
+                    class="reg-phone-trigger"
+                    id="countryTrigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="countryListbox"
+                    aria-label="Código de país: Colombia +57"
+                  >
+                    <span class="reg-phone-trigger__label" id="countryValue">🇨🇴 +57</span>
+                    <svg class="reg-select__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="reg-select__panel reg-select__panel--country" id="countryPanel" hidden>
+                    <div class="reg-select__search-wrap">
+                      <input
+                        type="search"
+                        class="reg-select__search"
+                        id="countrySearch"
+                        placeholder="Buscar país o código (+52)…"
+                        aria-label="Buscar país o código"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <ul class="reg-select__list" id="countryListbox" role="listbox" aria-label="Código de país" tabindex="-1"></ul>
+                    <p class="reg-select__empty" id="countryEmpty" hidden>No encontrado. Elige «Otro país» e ingresa el código.</p>
+                  </div>
+                </div>
+                <input id="telefono" name="telefono" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder="300 123 4567" aria-describedby="telefono-error" />
+              </div>
+              <div class="reg-country-other" id="countryOtherWrap" hidden>
+                <input id="countryOtherCode" type="tel" inputmode="tel" placeholder="Ej. +41, +81, +591" aria-label="Código de país personalizado" maxlength="6" />
+                <span class="reg-country-detected" id="countryDetected" aria-live="polite">Escribe el código para detectar el país</span>
               </div>
               <p class="reg-error" id="telefono-error" aria-live="polite"></p>
             </div>
